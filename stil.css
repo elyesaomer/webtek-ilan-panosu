@@ -65,10 +65,9 @@ nav ul {
   list-style: none;
   padding: 0;
   margin: 0;
-}
-
-nav li {
-  margin-bottom: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
 main {
@@ -83,6 +82,36 @@ section {
   border-radius: 6px;
   padding: 1.25rem;
   margin-bottom: 1.5rem;
+}
+
+/* İlan listesi ızgarası */
+.ilan-listesi {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.kart {
+  background-color: var(--zemin);
+  border: 1px solid var(--kenarlik);
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.kart h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.kart p {
+  margin: 0 0 0.5rem;
+}
+
+.kart p:last-child {
+  margin-bottom: 0;
 }
 
 /* Başvuru formu */
