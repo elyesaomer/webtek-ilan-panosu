@@ -85,6 +85,17 @@ section {
 }
 
 /* İlan listesi ızgarası */
+.suzgecler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.suzgecler > div {
+  flex: 1 1 220px;
+}
+
 .ilan-listesi {
   list-style: none;
   padding: 0;
