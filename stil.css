@@ -85,6 +85,25 @@ section {
 }
 
 /* İlan listesi ızgarası */
+.bolum-baslik {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.bolum-baslik h2 {
+  margin-bottom: 0;
+}
+
+.liste-sayisi {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ana);
+}
+
 .suzgecler {
   display: flex;
   flex-wrap: wrap;
@@ -110,6 +129,8 @@ section {
   border: 1px solid var(--kenarlik);
   border-radius: 6px;
   padding: 1rem;
+  display: flex;
+  flex-direction: column;
 }
 
 .kart h3 {
@@ -118,11 +139,24 @@ section {
 }
 
 .kart p {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.65rem;
 }
 
-.kart p:last-child {
-  margin-bottom: 0;
+.basvur {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.basvur.ekli {
+  background-color: var(--acik);
+  color: var(--ana);
+  border: 1px solid var(--ana);
+}
+
+.basvur.ekli:hover {
+  background-color: var(--yuzey);
+  color: var(--ana-koyu);
+  border-color: var(--ana-koyu);
 }
 
 /* Başvuru formu */

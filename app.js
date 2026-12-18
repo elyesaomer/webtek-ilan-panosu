@@ -2,11 +2,37 @@
 // Sayfayı Live Server ile açın. file:// ile açılan sayfada fetch çalışmaz.
 
 const ADRES = "ilanlar.json";
+const DEPO_ANAHTARI = "basvuracaklarim";
 const $ = (secici) => document.querySelector(secici);
 
 const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
 
 let ilanlar = [];
+let basvuracaklarim = listeyiOku();
+
+// localStorage'dan başvuracaklarım dizisini güvenli biçimde okur.
+function listeyiOku() {
+  try {
+    const kayit = localStorage.getItem(DEPO_ANAHTARI);
+    const veri = JSON.parse(kayit ?? "[]");
+    return Array.isArray(veri) ? veri.map(Number) : [];
+  } catch {
+    return [];
+  }
+}
+
+// Başvuracaklarım dizisini localStorage'a kaydeder.
+function listeyiKaydet() {
+  try {
+    localStorage.setItem(DEPO_ANAHTARI, JSON.stringify(basvuracaklarim));
+  } catch {
+    // Depo erişilemezse sayfa çalışmaya devam etsin.
+  }
+}
+
+function sayaciGuncelle() {
+  $("#liste-sayisi").textContent = `Başvuracaklarım: ${basvuracaklarim.length}`;
+}
 
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
@@ -33,7 +59,14 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
-  li.append(baslik, firma, bilgi, aciklama);
+  const ekliMi = basvuracaklarim.includes(ilan.id);
+  const dugme = document.createElement("button");
+  dugme.type = "button";
+  dugme.className = "basvur";
+  dugme.classList.toggle("ekli", ekliMi);
+  dugme.textContent = ekliMi ? "Listemden çıkar" : "Listeme ekle";
+
+  li.append(baslik, firma, bilgi, aciklama, dugme);
   return li;
 }
 
@@ -76,7 +109,29 @@ async function baslat() {
   }
 }
 
+// Olay delegasyonu: #ilanlar üzerinde tek dinleyiciyle .basvur tıklamalarını yakalar.
+$("#ilanlar").addEventListener("click", (olay) => {
+  const dugme = olay.target.closest(".basvur");
+  if (!dugme) return;
+
+  const kartOgesi = dugme.closest(".kart");
+  if (!kartOgesi) return;
+
+  const id = Number(kartOgesi.dataset.id);
+
+  if (basvuracaklarim.includes(id)) {
+    basvuracaklarim = basvuracaklarim.filter((kayitId) => kayitId !== id);
+  } else {
+    basvuracaklarim.push(id);
+  }
+
+  listeyiKaydet();
+  sayaciGuncelle();
+  suz();
+});
+
 $("#alan").addEventListener("change", suz);
 $("#arama").addEventListener("input", suz);
 
+sayaciGuncelle();
 baslat();
